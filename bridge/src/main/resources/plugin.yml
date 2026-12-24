@@ -1,0 +1,7 @@
+name: KomaBridge
+version: 1.0.0
+main: net.koma.bridge.KomaBridge
+api-version: '1.21'
+author: KOMA
+website: https://komamc.net
+description: Securely synchronizes selected player statistics with the KOMA website.

@@ -1,0 +1,2 @@
+import Link from 'next/link';
+export default function NotFound(){return <section className="page-shell"><div className="wrap"><div className="panel empty-state"><h2 style={{fontSize:54,color:'#b88df0',margin:'0 0 8px'}}>404</h2><h3>This world has not been discovered.</h3><p>The page may have moved, or the link may be incorrect.</p><Link href="/" className="text-link">Return to KOMA →</Link></div></div></section>}

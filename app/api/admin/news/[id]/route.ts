@@ -1,0 +1,8 @@
+import { NextResponse } from 'next/server';
+import { prisma } from '@/lib/prisma';
+import { getSessionUser,isAdmin } from '@/lib/session';
+import { jsonError } from '@/lib/http';
+import { z } from 'zod';
+const schema=z.object({slug:z.string().min(3).max(100).regex(/^[a-z0-9-]+$/).optional(),title:z.string().min(4).max(160).optional(),excerpt:z.string().min(10).max(300).optional(),body:z.string().min(20).max(30000).optional(),category:z.string().min(2).max(40).optional(),coverImage:z.url().optional().or(z.literal('')).optional(),status:z.enum(['DRAFT','PUBLISHED','ARCHIVED']).optional()});
+export async function PATCH(request:Request,context:{params:Promise<{id:string}>}){const user=await getSessionUser();if(!user||!isAdmin(user.role))return jsonError('Forbidden.',403);const {id}=await context.params;const parsed=schema.safeParse(await request.json());if(!parsed.success)return jsonError('Invalid article.',422);try{const article=await prisma.newsArticle.update({where:{id},data:{...parsed.data,...(parsed.data.coverImage!==undefined?{coverImage:parsed.data.coverImage||null}:{}),...(parsed.data.status==='PUBLISHED'?{publishedAt:new Date()}:{}),...(parsed.data.status==='ARCHIVED'?{publishedAt:null}:{})}});return NextResponse.json({ok:true,article});}catch{return jsonError('Article not found or update conflict.',409);}}
+export async function DELETE(_request:Request,context:{params:Promise<{id:string}>}){const user=await getSessionUser();if(!user||!isAdmin(user.role))return jsonError('Forbidden.',403);const {id}=await context.params;try{const article=await prisma.newsArticle.update({where:{id},data:{status:'ARCHIVED',publishedAt:null}});return NextResponse.json({ok:true,article});}catch{return jsonError('Article not found.',404);}}

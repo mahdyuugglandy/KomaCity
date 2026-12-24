@@ -1,0 +1,18 @@
+# Set these on the Minecraft server only. Never place the shared secret in website JavaScript.
+backend-url: "https://your-domain.example/api/bridge/sync"
+shared-secret: "CHANGE_ME_TO_THE_SAME_32_PLUS_CHARACTER_SECRET_AS_BRIDGE_SHARED_SECRET"
+sync-interval-seconds: 300
+connect-timeout-seconds: 5
+request-timeout-seconds: 8
+
+# Delivery endpoints are authenticated with the same HMAC contract.
+delivery-pull-url: "https://your-domain.example/api/bridge/deliveries/pull"
+delivery-ack-url: "https://your-domain.example/api/bridge/deliveries/ack"
+delivery-poll-interval-seconds: 60
+
+# Map product slugs to commands that are appropriate for your installed plugins.
+# Only commands defined here can be executed by paid-order delivery.
+# Available placeholders: {player}, {quantity}.
+delivery-commands:
+  example-vip-rank:
+    - "lp user {player} parent add vip"

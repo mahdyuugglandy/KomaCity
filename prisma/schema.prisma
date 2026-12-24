@@ -1,0 +1,342 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  PLAYER
+  HELPER
+  MODERATOR
+  ADMIN
+  OWNER
+}
+enum AccountStatus {
+  ACTIVE
+  SUSPENDED
+  PENDING_VERIFICATION
+}
+enum ProductCategory {
+  RANK
+  KEY
+  CRATE
+  COSMETIC
+  CAPE
+  PET
+  BUNDLE
+  SPECIAL
+}
+enum ProductRarity {
+  COMMON
+  UNCOMMON
+  RARE
+  EPIC
+  LEGENDARY
+  MYTHIC
+}
+enum OrderStatus {
+  PENDING
+  PAID
+  FAILED
+  REFUNDED
+  CANCELLED
+}
+enum TicketStatus {
+  OPEN
+  IN_PROGRESS
+  WAITING
+  RESOLVED
+  CLOSED
+}
+enum TicketPriority {
+  LOW
+  NORMAL
+  HIGH
+  URGENT
+}
+enum NewsStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum DeliveryStatus {
+  PENDING
+  PROCESSING
+  DELIVERED
+  FAILED
+}
+
+model User {
+  id                 String          @id @default(cuid())
+  username           String          @unique @db.VarChar(16)
+  email              String          @unique
+  passwordHash       String
+  minecraftUuid      String?         @unique
+  role               UserRole        @default(PLAYER)
+  status             AccountStatus   @default(ACTIVE)
+  emailVerifiedAt    DateTime?
+  currentRank        String           @default("Player")
+  coins              Int              @default(0)
+  createdAt          DateTime         @default(now())
+  updatedAt          DateTime         @updatedAt
+  lastLoginAt        DateTime?
+  sessions           Session[]
+  stats              PlayerStats?
+  achievements       PlayerAchievement[]
+  orders             Order[]
+  tickets            SupportTicket[] @relation("TicketOwner")
+  assignedTickets    SupportTicket[] @relation("TicketAssignee")
+  ticketMessages     TicketMessage[]
+  authoredNews       NewsArticle[]    @relation("NewsAuthor")
+  inventory          InventoryItem[]
+  auditLogs          AuditLog[]       @relation("AuditActor")
+
+  @@index([role, status])
+  @@index([createdAt])
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, expiresAt])
+}
+
+model PlayerStats {
+  id           String   @id @default(cuid())
+  userId       String   @unique
+  playtimeSecs BigInt   @default(0)
+  kills        Int      @default(0)
+  deaths       Int      @default(0)
+  wins         Int      @default(0)
+  money        BigInt   @default(0)
+  lastSeenAt   DateTime?
+  firstJoinAt  DateTime?
+  updatedAt    DateTime @updatedAt
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([playtimeSecs])
+  @@index([kills])
+  @@index([wins])
+  @@index([money])
+}
+
+model PlayerAchievement {
+  id          String   @id @default(cuid())
+  userId      String
+  key         String
+  title       String
+  description String
+  unlockedAt  DateTime @default(now())
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, key])
+}
+
+model Product {
+  id                String          @id @default(cuid())
+  slug              String          @unique
+  name              String
+  summary           String
+  description       String           @db.Text
+  category          ProductCategory
+  rarity            ProductRarity    @default(COMMON)
+  priceMinor        Int
+  compareAtMinor    Int?
+  currency          String           @default("USD") @db.VarChar(3)
+  imageUrl          String?
+  isActive          Boolean          @default(true)
+  featured          Boolean          @default(false)
+  sortOrder         Int              @default(0)
+  deliveryPayload   Json?
+  createdAt         DateTime         @default(now())
+  updatedAt         DateTime         @updatedAt
+  orderItems        OrderItem[]
+  inventoryItems    InventoryItem[]
+
+  @@index([category, isActive, sortOrder])
+  @@index([featured, isActive])
+}
+
+model Order {
+  id                String      @id @default(cuid())
+  orderNumber       String      @unique
+  userId            String
+  status            OrderStatus @default(PENDING)
+  subtotalMinor     Int
+  discountMinor     Int         @default(0)
+  totalMinor        Int
+  currency          String      @default("USD") @db.VarChar(3)
+  couponCode        String?
+  providerReference String?
+  paymentUrl        String?
+  paidAt            DateTime?
+  createdAt         DateTime    @default(now())
+  updatedAt         DateTime    @updatedAt
+  user              User        @relation(fields: [userId], references: [id])
+  items             OrderItem[]
+  deliveries        DeliveryJob[]
+
+  @@index([userId, createdAt])
+  @@index([status, createdAt])
+}
+
+model OrderItem {
+  id             String  @id @default(cuid())
+  orderId        String
+  productId      String
+  productName    String
+  unitPriceMinor Int
+  quantity       Int
+  order          Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product        Product @relation(fields: [productId], references: [id])
+  deliveries     DeliveryJob[]
+
+  @@index([orderId])
+}
+
+model Coupon {
+  id             String    @id @default(cuid())
+  code           String    @unique
+  percentOff     Int?
+  amountOffMinor Int?
+  currency       String?   @db.VarChar(3)
+  maxRedemptions Int?
+  redeemedCount  Int       @default(0)
+  startsAt       DateTime?
+  expiresAt      DateTime?
+  isActive       Boolean   @default(true)
+  createdAt      DateTime  @default(now())
+}
+
+model InventoryItem {
+  id          String   @id @default(cuid())
+  userId      String
+  productId   String
+  quantity    Int      @default(1)
+  grantedAt   DateTime @default(now())
+  expiresAt   DateTime?
+  sourceOrder String?
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product     Product  @relation(fields: [productId], references: [id])
+
+  @@index([userId, grantedAt])
+  @@unique([userId, productId, sourceOrder])
+}
+
+model SupportTicket {
+  id          String         @id @default(cuid())
+  ticketNo    String         @unique
+  userId      String
+  assigneeId  String?
+  subject     String
+  category    String
+  status      TicketStatus   @default(OPEN)
+  priority    TicketPriority @default(NORMAL)
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+  closedAt    DateTime?
+  user        User           @relation("TicketOwner", fields: [userId], references: [id])
+  assignee    User?          @relation("TicketAssignee", fields: [assigneeId], references: [id])
+  messages    TicketMessage[]
+
+  @@index([userId, updatedAt])
+  @@index([status, priority, updatedAt])
+}
+
+model TicketMessage {
+  id          String        @id @default(cuid())
+  ticketId    String
+  authorId    String
+  body        String        @db.Text
+  attachment  String?
+  isStaffNote Boolean       @default(false)
+  createdAt   DateTime      @default(now())
+  ticket      SupportTicket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  author      User          @relation(fields: [authorId], references: [id])
+
+  @@index([ticketId, createdAt])
+}
+
+model NewsArticle {
+  id          String     @id @default(cuid())
+  slug        String     @unique
+  title       String
+  excerpt     String
+  body        String     @db.Text
+  coverImage  String?
+  category    String
+  status      NewsStatus @default(DRAFT)
+  publishedAt DateTime?
+  authorId    String
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  author      User       @relation("NewsAuthor", fields: [authorId], references: [id])
+
+  @@index([status, publishedAt])
+}
+
+model SiteSetting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String?
+  action     String
+  targetType String
+  targetId   String?
+  metadata   Json?
+  ipAddress String?
+  createdAt DateTime @default(now())
+  actor      User?    @relation("AuditActor", fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([actorId, createdAt])
+  @@index([targetType, targetId])
+}
+
+model BridgeEvent {
+  id          String   @id @default(cuid())
+  eventKey    String   @unique
+  eventType   String
+  payload     Json
+  receivedAt  DateTime @default(now())
+
+  @@index([eventType, receivedAt])
+}
+
+
+model PaymentWebhookEvent {
+  eventId           String   @id
+  providerReference String?
+  receivedAt        DateTime @default(now())
+}
+
+model DeliveryJob {
+  id           String         @id @default(cuid())
+  orderId      String
+  orderItemId  String
+  username     String
+  productSlug  String
+  quantity     Int
+  status       DeliveryStatus @default(PENDING)
+  attempts     Int            @default(0)
+  lastError    String?
+  createdAt    DateTime       @default(now())
+  claimedAt    DateTime?
+  deliveredAt  DateTime?
+  order        Order          @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  orderItem    OrderItem      @relation(fields: [orderItemId], references: [id], onDelete: Cascade)
+
+  @@unique([orderItemId])
+  @@index([status, createdAt])
+}
