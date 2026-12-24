@@ -59,7 +59,7 @@ Requirements: Node.js 20.9+ (Node 22 LTS recommended), PostgreSQL 15+, and (to b
 
 ## GitHub and online preview
 
-This is a full-stack Next.js application (API routes, authentication, PostgreSQL, and Prisma). **GitHub stores the source code; GitHub Pages cannot host the complete application.** To publish a live preview, push this repository to GitHub and import it into Vercel. Vercel detects Next.js automatically.
+This is a full-stack Next.js application (API routes, authentication, PostgreSQL, and Prisma). **GitHub stores the source code; GitHub Pages cannot host the complete application.** Use the included GitHub Pages preview to see the visual homepage, or deploy the full Next.js application to Vercel to run its server-side features.
 
 ### Push from Windows PowerShell
 
@@ -76,7 +76,21 @@ git push -u origin main
 
 Create an empty repository on GitHub first, then replace the remote URL above with its HTTPS URL. Check `git status` before committing: `.env`, `.env.local`, `node_modules`, `.next`, and build output are ignored. Never force-add secrets.
 
-### Deploy a preview with Vercel
+### See the visual preview on GitHub Pages
+
+A self-contained homepage preview is included in `docs/`. It reuses KOMA's visual styling and includes the animated hero, navigation, section reveals, scroll progress, back-to-top button, mobile menu, and copy-IP interaction. It lets you preview the design from GitHub Pages without installing npm dependencies on your PC.
+
+**Important:** GitHub Pages serves only the static visual preview in `docs/`. It does not run the Next.js backend, API routes, authentication, PostgreSQL, checkout, admin APIs, or live Minecraft status. Those full-stack features require the Next.js server deployment described below. The preview deliberately shows an unconfigured server state instead of fake player counts.
+
+1. Push the repository to its `main` or `master` branch.
+2. On GitHub, open **Settings → Pages**.
+3. Under **Build and deployment → Source**, select **GitHub Actions**.
+4. The workflow `.github/workflows/pages.yml` publishes the `docs/` folder automatically after a push. Open the **Actions** tab and wait for **Deploy KOMA visual preview to GitHub Pages** to finish successfully.
+5. Open **Settings → Pages → Visit site**. The URL is usually `https://YOUR-USERNAME.github.io/YOUR-REPOSITORY/` for a project repository.
+
+Future changes to `docs/` are published automatically after pushing. GitHub notes that a published update can take several minutes to become available.
+
+### Deploy the complete full-stack website with Vercel
 
 1. Sign in to Vercel with GitHub and choose **Add New → Project**.
 2. Import the KOMA repository. Keep the detected Next.js framework settings and the default build command (`npm run build`).

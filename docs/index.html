@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07070b">
+  <meta name="description" content="KOMA — Your world. Your legacy. A premium Minecraft network preview.">
+  <title>KOMA — Your World. Your Legacy.</title>
+  <link rel="stylesheet" href="./koma.css">
+  <style>
+    /* Small additions for this self-contained GitHub Pages visual preview. */
+    .preview-ribbon{position:relative;z-index:210;padding:7px 16px;text-align:center;background:#171022;border-bottom:1px solid rgba(185,143,255,.18);color:#bda4dc;font-size:9px;letter-spacing:.08em}
+    .preview-ribbon strong{color:#e4d1ff}.preview-ribbon a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+    .preview-toast{position:fixed;z-index:600;left:50%;bottom:24px;transform:translate(-50%,18px);opacity:0;pointer-events:none;padding:11px 16px;border:1px solid rgba(194,166,255,.24);border-radius:12px;background:rgba(20,15,30,.95);color:#eee5fb;box-shadow:0 12px 38px rgba(0,0,0,.45);font-size:11px;transition:.25s ease}
+    .preview-toast.show{opacity:1;transform:translate(-50%,0)}
+    .preview-gallery-button{width:100%;font:inherit}
+    .preview-disabled{cursor:default!important}
+    @media(max-width:640px){.preview-ribbon{font-size:8px}.server-config-note{line-height:1.7}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <div class="preview-ribbon">KOMA WEBSITE PREVIEW <strong>·</strong> This is the visual GitHub Pages preview. Backend features run on the full deployment.</div>
+
+  <header class="site-header" id="site-header">
+    <nav class="nav-shell" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="KOMA home">
+        <span class="brand-mark"><svg viewBox="0 0 42 42" role="img" aria-label="K"><path d="M8 5h7v13L28 5h9L22 20l15 17H27L15 23v14H8z" fill="currentColor"/><path d="M8 5h7v13L28 5h9L22 20" fill="none" stroke="white" stroke-opacity=".45" stroke-width="1"/></svg></span>
+        <span class="brand-word">KOMA<span>MC</span></span>
+      </a>
+      <div class="desktop-nav">
+        <a class="nav-link active" href="#top">HOME</a>
+        <a class="nav-link" href="#about">ABOUT</a>
+        <a class="nav-link" href="#worlds">WORLDS</a>
+        <a class="nav-link" href="#store-preview">STORE</a>
+        <a class="nav-link" href="#status">STATUS</a>
+        <a class="nav-link" href="#news">NEWS</a>
+      </div>
+      <div class="nav-actions">
+        <span class="nav-server-pill"><i></i> NOT CONFIGURED</span>
+        <a class="nav-icon-btn" href="#store-preview" aria-label="Store"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></a>
+        <div class="account-wrap"><a class="account-button" href="#community"><span>◉</span><span>ACCOUNT</span><span>⌄</span></a></div>
+        <a class="nav-cta" href="#status">JOIN KOMA <span>↗</span></a>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </nav>
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <a href="#top">Home</a><a href="#about">About</a><a href="#worlds">Worlds</a><a href="#store-preview">Store</a><a href="#status">Server status</a><a href="#news">News</a><a href="#community">Community</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-section" id="top">
+      <div class="hero-backdrop-grid"></div><div class="hero-orb hero-orb-one"></div><div class="hero-orb hero-orb-two"></div><div class="hero-noise"></div>
+      <div class="hero-content wrap">
+        <div class="hero-copy">
+          <div class="hero-kicker"><span class="kicker-mark">✦</span> THE NEXT CHAPTER STARTS HERE <span class="kicker-line"></span></div>
+          <h1><span>YOUR WORLD.</span><span class="gradient-word">YOUR LEGACY.</span></h1>
+          <p class="hero-subtitle">Welcome to KOMA. A new experience begins here. Build your story, discover new worlds, and make every block count.</p>
+          <div class="hero-actions">
+            <button class="button button-primary" id="copy-ip-main"><span>⌘</span> <span id="copy-main-label">COPY SERVER IP</span></button>
+            <a href="#about" class="button button-ghost">EXPLORE KOMA <span>↗</span></a>
+          </div>
+          <div class="hero-address"><span class="address-pulse"></span> JAVA EDITION <b>·</b> <span id="server-ip">play.komamc.net</span><button class="address-copy" id="copy-ip-inline" aria-label="Copy server address">▢</button></div>
+        </div>
+        <div class="hero-art" aria-label="Abstract floating voxel landscape">
+          <div class="art-light-beam"></div><div class="art-ring art-ring-one"></div><div class="art-ring art-ring-two"></div><div class="voxel-platform platform-back"></div>
+          <div class="voxel voxel-large"><span class="voxel-face voxel-top"></span><span class="voxel-face voxel-front"></span><span class="voxel-face voxel-side"></span><span class="voxel-emblem">K</span></div>
+          <div class="voxel voxel-small voxel-small-one"><i></i><i></i><i></i></div><div class="voxel voxel-small voxel-small-two"><i></i><i></i><i></i></div>
+          <div class="voxel voxel-mini voxel-mini-one"></div><div class="voxel voxel-mini voxel-mini-two"></div>
+          <div class="hero-art-tag tag-one"><span></span>SURVIVAL / RPG</div><div class="hero-art-tag tag-two">EST. 2026 <b>—</b> KOMA</div>
+          <div class="art-particles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="hero-server-wrap">
+          <div class="server-widget server-widget-compact">
+            <div class="server-widget-top"><div class="server-widget-label"><span class="status-dot unknown"></span><span>NOT CONFIGURED</span></div><span class="server-updated">PREVIEW MODE</span></div>
+            <div class="server-widget-main"><div><span class="server-number">—<small> / —</small></span><span class="server-caption">PLAYERS ONLINE</span></div><div class="server-mini-metrics"><div><span>VERSION</span><strong>—</strong></div><div><span>LATENCY</span><strong>—</strong></div></div></div>
+            <div class="server-ip-row"><div><span>SERVER ADDRESS</span><strong>play.komamc.net</strong></div><button class="copy-ip-button" id="copy-ip-card">▢ COPY IP</button></div>
+            <p class="server-config-note">Live data appears after the Minecraft host is configured on the full deployment.</p>
+          </div>
+        </div>
+      </div>
+      <div class="hero-bottom wrap"><span>SCROLL TO EXPLORE</span><a href="#about" aria-label="Scroll down">↓</a><span class="hero-coordinates">WORLD 001 <b>·</b> KOMA NETWORK</span></div>
+    </section>
+
+    <section class="section about-section" id="about">
+      <div class="wrap about-grid">
+        <div class="section-heading" data-reveal><span class="eyebrow"><i></i> DISCOVER KOMA</span><h2>MORE THAN<br><em>A GAME.</em></h2><p>A living world shaped by the people inside it. Find your place, build something that lasts, and create a story worth remembering.</p><a href="#worlds" class="text-link">DISCOVER THE EXPERIENCE <span>↗</span></a></div>
+        <div class="feature-stack">
+          <article class="feature-card" data-reveal><div class="feature-card-top"><span class="feature-icon">⌂</span><span class="feature-code">01 / WORLD</span></div><h3>A WORLD TO OWN</h3><p>Build your place in a living world. Shape the landscape, create something lasting, and leave your mark.</p><span class="feature-index">01</span></article>
+          <article class="feature-card" data-reveal style="transition-delay:90ms"><div class="feature-card-top"><span class="feature-icon">⚔</span><span class="feature-code">02 / PROGRESSION</span></div><h3>EARN YOUR LEGACY</h3><p>Every adventure has a purpose. Progress through challenges, unlock rewards, and write your own path.</p><span class="feature-index">02</span></article>
+          <article class="feature-card" data-reveal style="transition-delay:180ms"><div class="feature-card-top"><span class="feature-icon">♧</span><span class="feature-code">03 / COMMUNITY</span></div><h3>BETTER TOGETHER</h3><p>Find your crew, take on the unknown, and turn random encounters into lifelong memories.</p><span class="feature-index">03</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section worlds-section" id="worlds">
+      <div class="wrap">
+        <div class="section-topline" data-reveal><div><span class="eyebrow"><i></i> THE EXPERIENCE</span><h2>BUILT FOR THE<br><em>UNEXPECTED.</em></h2></div><p>One network. Countless ways to play. A universe that keeps getting bigger.</p></div>
+        <div class="worlds-grid">
+          <article class="world-card world-card-main" data-reveal><div class="world-art art-survival"><div class="sun-halo"></div><div class="pixel-mountain mountain-a"></div><div class="pixel-mountain mountain-b"></div><div class="pixel-tower"></div><div class="pixel-ground"></div></div><div class="world-card-content"><span>01 — THE FRONTIER</span><h3>SURVIVAL<br><em>REIMAGINED.</em></h3><p>Build, explore, and rise from nothing. The world is yours to shape.</p><a href="#status" class="round-arrow" aria-label="Explore survival">↗</a></div></article>
+          <article class="world-card world-card-side" data-reveal><div class="world-art art-adventure"><div class="adventure-glow"></div><div class="adventure-cube cube-a"></div><div class="adventure-cube cube-b"></div><div class="adventure-cube cube-c"></div><div class="adventure-lines"></div></div><div class="world-card-content"><span>02 — BEYOND THE KNOWN</span><h3>ADVENTURE<br><em>A WAITS.</em></h3><p>Secrets, milestones, and new challenges around every corner.</p><a href="#community" class="round-arrow" aria-label="Explore adventure">↗</a></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section gallery-section" id="gallery">
+      <div class="wrap"><div class="section-topline" data-reveal><div><span class="eyebrow"><i></i> FRAGMENTS OF THE WORLD</span><h2>TAKE A CLOSER<br><em>LOOK.</em></h2></div><p>Concept scenes showing the atmosphere and visual direction of the KOMA universe.</p></div>
+        <div class="gallery-grid">
+          <button class="gallery-card gallery-forest preview-gallery-button" data-reveal data-gallery="THE FRONTIER|A world waiting to be shaped"><span class="gallery-art"><i></i><i></i><i></i><i></i><b></b></span><span class="gallery-caption"><span>A world waiting to be shaped</span><strong>THE FRONTIER</strong></span><span class="gallery-open">↗</span></button>
+          <button class="gallery-card gallery-citadel preview-gallery-button" data-reveal style="transition-delay:90ms" data-gallery="THE CITADEL|Build beyond the ordinary"><span class="gallery-art"><i></i><i></i><i></i><i></i><b></b></span><span class="gallery-caption"><span>Build beyond the ordinary</span><strong>THE CITADEL</strong></span><span class="gallery-open">↗</span></button>
+          <button class="gallery-card gallery-depths preview-gallery-button" data-reveal style="transition-delay:180ms" data-gallery="THE DEPTHS|There is always more below"><span class="gallery-art"><i></i><i></i><i></i><i></i><b></b></span><span class="gallery-caption"><span>There is always more below</span><strong>THE DEPTHS</strong></span><span class="gallery-open">↗</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section status-section" id="status">
+      <div class="wrap status-section-grid">
+        <div data-reveal><span class="eyebrow"><i></i> NO GUESSWORK. JUST LIVE DATA.</span><h2>THE WORLD<br>IS <em>WAITING.</em></h2><p>The public preview does not invent player counts. Connect the real Minecraft host to the full KOMA backend to activate live status.</p><div class="status-legend"><span><i class="legend-online"></i> Real server integration</span><span><i class="legend-refresh"></i> 30-second refresh on full site</span></div></div>
+        <div data-reveal><div class="server-widget"><div class="server-widget-top"><div class="server-widget-label"><span class="status-dot unknown"></span><span>SERVER NOT CONFIGURED</span></div><span class="server-updated">STATIC PREVIEW</span></div><div class="server-widget-main"><div><span class="server-number">—<small> / —</small></span><span class="server-caption">PLAYERS ONLINE</span></div><div class="server-mini-metrics"><div><span>MINECRAFT VERSION</span><strong>—</strong></div><div><span>LATENCY</span><strong>—</strong></div></div></div><div class="server-ip-row"><div><span>SERVER ADDRESS</span><strong>play.komamc.net</strong></div><button class="copy-ip-button" id="copy-ip-status">▢ COPY IP</button></div><p class="server-config-note">Status unavailable in GitHub Pages preview. Configure <code>MINECRAFT_SERVER_HOST</code> on the full server deployment.</p></div></div>
+      </div>
+    </section>
+
+    <section class="section store-section" id="store-preview"><div class="wrap">
+      <div class="section-topline" data-reveal><div><span class="eyebrow"><i></i> THE KOMA STORE</span><h2>YOUR STYLE.<br><em>YOUR STATUS.</em></h2></div><span class="button button-ghost preview-disabled">STORE PREVIEW</span></div>
+      <div class="category-grid">
+        <a href="#community" class="category-card category-violet" data-reveal><div class="category-icon">♛</div><div><h3>RANKS</h3><p>Stand apart. Unlock more.</p></div><span class="category-arrow">↗</span></a>
+        <a href="#community" class="category-card category-blue" data-reveal style="transition-delay:80ms"><div class="category-icon">◇</div><div><h3>CRATES &amp; KEYS</h3><p>A little mystery goes far.</p></div><span class="category-arrow">↗</span></a>
+        <a href="#community" class="category-card category-pink" data-reveal style="transition-delay:160ms"><div class="category-icon">✧</div><div><h3>COSMETICS</h3><p>Make the world yours.</p></div><span class="category-arrow">↗</span></a>
+        <a href="#community" class="category-card category-gold" data-reveal style="transition-delay:240ms"><div class="category-icon">⬡</div><div><h3>BUNDLES</h3><p>More value, one drop.</p></div><span class="category-arrow">↗</span></a>
+      </div>
+      <div class="store-note" data-reveal><span class="store-note-icon">✦</span><div><strong>MADE FOR THE JOURNEY.</strong><p>Purchases are handled by the secure backend on the full deployment. No demo payments are processed here.</p></div><a href="#community">LEARN MORE <span>↗</span></a></div>
+    </div></section>
+
+    <section class="section signal-section" id="news"><div class="wrap signal-layout"><div data-reveal><span class="eyebrow"><i></i> // TRANSMISSION LOG</span><h2>THE LATEST<br><em>FROM KOMA.</em></h2><p>Updates from the world, notes from the team, and what comes next.</p></div><div class="signal-list" data-reveal><article class="signal-item"><span class="signal-date">◷ &nbsp;LATEST UPDATE</span><div><span class="signal-tag">SERVER NEWS</span><h3>Stay tuned for the next chapter.</h3><p>Official announcements and release notes will appear here once published by the team.</p></div><a href="#community" aria-label="Open news">↗</a></article><article class="signal-item"><span class="signal-date">◉ &nbsp;COMMUNITY</span><div><span class="signal-tag">JOIN THE CONVERSATION</span><h3>Your story belongs in KOMA.</h3><p>Meet the team, share feedback, and get support from the community.</p></div><a href="#community" aria-label="Open community">↗</a></article><a href="#community" class="signal-all">ALL TRANSMISSIONS ↗</a></div></div></section>
+
+    <section class="community-section" id="community"><div class="community-backdrop"></div><div class="wrap community-inner" data-reveal><span class="eyebrow"><i></i> THE COMMUNITY</span><h2>YOUR NEXT CHAPTER<br><em>STARTS WITH KOMA.</em></h2><p>Bring your best ideas, your biggest builds, and your favorite people.</p><div class="community-actions"><a href="#status" class="button button-primary">GET SERVER ADDRESS ↗</a><a href="#about" class="button button-ghost">DISCOVER KOMA ↗</a></div><div class="community-decoration"><span>K</span><span>K</span><span>K</span></div></div></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-glow"></div><div class="footer-main">
+      <div class="footer-brand-col"><a class="brand footer-brand" href="#top"><span class="brand-mark"><svg viewBox="0 0 42 42"><path d="M8 5h7v13L28 5h9L22 20l15 17H27L15 23v14H8z" fill="currentColor"/></svg></span><span class="brand-word">KOMA<span>MC</span></span></a><p>A world built by players, shaped by stories, and powered by community. Your next chapter begins in KOMA.</p><div class="social-row"><a href="https://discord.com" target="_blank" rel="noreferrer" aria-label="Discord">D</a><a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram">◎</a><a href="https://youtube.com" target="_blank" rel="noreferrer" aria-label="YouTube">▶</a></div></div>
+      <div class="footer-links"><h4>EXPLORE</h4><a href="#about">About KOMA</a><a href="#store-preview">The Store</a><a href="#status">Server status</a><a href="#news">News &amp; updates</a></div>
+      <div class="footer-links"><h4>COMMUNITY</h4><a href="#community">Community</a><a href="#worlds">Game worlds</a><a href="#gallery">Gallery</a><a href="#status">How to join</a></div>
+      <div class="footer-server"><span class="eyebrow">FIND YOUR WAY IN</span><h3>THE WORLD IS<br><em>WAITING.</em></h3><div class="footer-ip"><span>play.komamc.net</span><button id="copy-ip-footer" aria-label="Copy server IP">▢</button></div><span class="footer-status"><i></i> Server status not configured</span></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 KOMA Network. All rights reserved.</span><div><a href="#status">Server status</a><a href="#community">Community</a><span>Not affiliated with Mojang or Microsoft.</span></div><a href="#top" class="back-top-link">BACK TO TOP ↑</a></div>
+  </footer>
+
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 14 6-6 6 6"/></svg></button>
+  <div class="preview-toast" id="preview-toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const $ = (selector) => document.querySelector(selector);
+      const progress = $('#scroll-progress');
+      const backTop = $('#back-to-top');
+      const header = $('#site-header');
+      const toast = $('#preview-toast');
+      let toastTimer;
+
+      const updateScroll = () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const percent = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+        progress.style.width = percent + '%';
+        backTop.classList.toggle('is-visible', window.scrollY > 520);
+        header.classList.toggle('is-scrolled', window.scrollY > 24);
+      };
+      window.addEventListener('scroll', updateScroll, { passive: true });
+      window.addEventListener('resize', updateScroll);
+      updateScroll();
+
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      document.querySelectorAll('[data-reveal]').forEach((node) => revealObserver.observe(node));
+
+      backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+      const menuButton = $('#mobile-menu-btn');
+      const mobileMenu = $('#mobile-nav');
+      menuButton.addEventListener('click', () => {
+        const open = menuButton.getAttribute('aria-expanded') !== 'true';
+        menuButton.setAttribute('aria-expanded', String(open));
+        menuButton.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        mobileMenu.hidden = !open;
+      });
+      mobileMenu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+        mobileMenu.hidden = true;
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.setAttribute('aria-label', 'Open menu');
+      }));
+
+      const showToast = (message) => {
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 1900);
+      };
+      const copyIp = async () => {
+        const ip = 'play.komamc.net';
+        try {
+          if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(ip);
+          else {
+            const field = document.createElement('textarea');
+            field.value = ip; field.style.position = 'fixed'; field.style.opacity = '0';
+            document.body.appendChild(field); field.select();
+            const ok = document.execCommand('copy'); field.remove();
+            if (!ok) throw new Error('Copy not available');
+          }
+          showToast('Server address copied: ' + ip);
+        } catch { showToast('Copy failed — server address: ' + ip); }
+      };
+      ['#copy-ip-main', '#copy-ip-inline', '#copy-ip-card', '#copy-ip-status', '#copy-ip-footer'].forEach((id) => {
+        const button = $(id);
+        if (button) button.addEventListener('click', copyIp);
+      });
+
+      document.querySelectorAll('[data-gallery]').forEach((card) => card.addEventListener('click', () => {
+        const [title, subtitle] = card.dataset.gallery.split('|');
+        showToast(title + ' · ' + subtitle);
+      }));
+    })();
+  </script>
+</body>
+</html>
